@@ -24,6 +24,9 @@ export default function EditarMotoScreen({ route, navigation }) {
   const [marca, setMarca] = useState(moto.marca || "");
   const [modelo, setModelo] = useState(moto.modelo || "");
   const [chassi, setChassi] = useState(moto.chassi || "");
+  const [motor, setMotor] = useState(moto.motor || "");
+  const [imeiIot, setImeiIot] = useState(moto.imeiIot || "");
+  const [rfid, setRfid] = useState(moto.rfid || "");
 
   const overlayColor = isDark ? "rgba(0,0,0,0.8)" : "rgba(255,255,255,0.85)";
   const inputBg = isDark ? "#1c1c1c" : "#eee";
@@ -52,9 +55,12 @@ export default function EditarMotoScreen({ route, navigation }) {
         marca,
         modelo,
         chassi,
+        motor,   
+        imeiIot,
+        rfid,
       };
 
-      await api.put(`/Moto/${moto.id}`, updatedMoto);
+      await api.put(`/moto/${moto.id}`, updatedMoto);
       updateBike(updatedMoto);
 
       Alert.alert(
@@ -63,6 +69,7 @@ export default function EditarMotoScreen({ route, navigation }) {
       );
       navigation.goBack();
     } catch (error) {
+      console.error("Erro ao atualizar moto:", error);
       Alert.alert("Erro", "Não foi possível atualizar a moto.");
     }
   };
@@ -119,6 +126,32 @@ export default function EditarMotoScreen({ route, navigation }) {
               value={chassi}
               onChangeText={setChassi}
               placeholder="Chassi"
+              placeholderTextColor={placeholderColor}
+            />
+            <Text style={[styles.label, { color: textColor }]}>Motor</Text>
+            <TextInput
+              style={[styles.input, { backgroundColor: inputBg, color: inputText }]}
+              value={motor}
+              onChangeText={setMotor}
+              placeholder="Motor"
+              placeholderTextColor={placeholderColor}
+            />
+
+            <Text style={[styles.label, { color: textColor }]}>IMEI IoT</Text>
+            <TextInput
+              style={[styles.input, { backgroundColor: inputBg, color: inputText }]}
+              value={imeiIot}
+              onChangeText={setImeiIot}
+              placeholder="IMEI IoT"
+              placeholderTextColor={placeholderColor}
+            />
+
+            <Text style={[styles.label, { color: textColor }]}>RFID</Text>
+            <TextInput
+              style={[styles.input, { backgroundColor: inputBg, color: inputText }]}
+              value={rfid}
+              onChangeText={setRfid}
+              placeholder="RFID"
               placeholderTextColor={placeholderColor}
             />
 

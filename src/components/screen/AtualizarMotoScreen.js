@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect } from 'react';
+import React, { useState, useContext, useCallback } from 'react';
 import {
   View,
   Text,
@@ -11,7 +11,7 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { ThemeContext } from '../screen/ThemeContext';
 import api from "../../../services/api";
 
@@ -22,7 +22,6 @@ const AtualizarMotoScreen = () => {
   const [motos, setMotos] = useState([]);
   const [filtroPlaca, setFiltroPlaca] = useState('');
   const [loading, setLoading] = useState(false);
-
   const fetchMotos = async () => {
     try {
       setLoading(true);
@@ -35,15 +34,14 @@ const AtualizarMotoScreen = () => {
       setLoading(false);
     }
   };
-
-  useEffect(() => {
-    fetchMotos();
-  }, []);
-
+  useFocusEffect(
+    useCallback(() => {
+      fetchMotos();
+    }, [])
+  );
   const motosFiltradas = motos.filter((moto) =>
     moto.placa?.toLowerCase().includes(filtroPlaca.toLowerCase())
   );
-
   const overlayColor = isDark ? 'rgba(0,0,0,0.8)' : 'rgba(255,255,255,0.85)';
   const textColor = isDark ? '#00FF88' : '#006400';
   const inputBg = isDark ? '#1c1c1c' : '#f2f2f2';
@@ -51,7 +49,6 @@ const AtualizarMotoScreen = () => {
   const itemBg = isDark ? '#2a2a2a' : '#fff';
   const itemText = isDark ? '#fff' : '#000';
   const placeholderColor = isDark ? '#888' : '#555';
-
   const renderItem = ({ item }) => (
     <TouchableOpacity
       style={[styles.item, { backgroundColor: itemBg }]}

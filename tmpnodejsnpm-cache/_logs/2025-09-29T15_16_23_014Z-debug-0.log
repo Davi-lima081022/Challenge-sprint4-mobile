@@ -7,8 +7,8 @@
 6 silly config load:file:C:\Users\davi.lima\AppData\Roaming\npm\etc\npmrc
 7 verbose title npm start
 8 verbose argv "start"
-9 verbose logfile logs-max:10 dir:C:\Users\davi.lima\Downloads\Challenge-Techlab-Mottu\tmpnodejsnpm-cache\_logs\2025-09-23T14_16_57_514Z-
-10 verbose logfile C:\Users\davi.lima\Downloads\Challenge-Techlab-Mottu\tmpnodejsnpm-cache\_logs\2025-09-23T14_16_57_514Z-debug-0.log
+9 verbose logfile logs-max:10 dir:C:\Users\davi.lima\Downloads\Challenge-Techlab-Mottu\tmpnodejsnpm-cache\_logs\2025-09-29T15_16_23_014Z-
+10 verbose logfile C:\Users\davi.lima\Downloads\Challenge-Techlab-Mottu\tmpnodejsnpm-cache\_logs\2025-09-29T15_16_23_014Z-debug-0.log
 11 silly logfile start cleaning logs, removing 1 files
 12 silly logfile done cleaning log files
 13 verbose cwd C:\Users\davi.lima\Downloads\Challenge-Techlab-Mottu

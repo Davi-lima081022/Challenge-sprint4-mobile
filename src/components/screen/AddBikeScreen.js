@@ -24,33 +24,38 @@ const AddBikeScreen = () => {
   const [modelo, setModelo] = useState("")
   const [placa, setPlaca] = useState("")
   const [chassi, setChassi] = useState("")
+  const [motor, setMotor] = useState("")
+  const [imeiIot, setImeiIot] = useState("")
+  const [rfid, setRfid] = useState("")
 
   const handleSalvar = async () => {
     if (!marca || !modelo || !placa || !chassi) {
-      Alert.alert("Atenção", "Preencha todos os campos!")
+      Alert.alert("Atenção", "Preencha todos os campos obrigatórios!")
       return
     }
 
-    const novaMoto = {
-      marca,
-      modelo,
-      placa,
-      chassi,
-    }
+    const novaMoto = { marca, modelo, placa, chassi }
 
     try {
       const response = await api.post("/moto", novaMoto)
       const motoSalva = response.data
-      addBike(motoSalva)
-
+      const motoCompleta = {
+        ...motoSalva,
+        motor,
+        imeiIot,
+        rfid,
+      }
+      addBike(motoCompleta)
       Alert.alert("Sucesso", "Moto cadastrada com sucesso!", [
         { text: "OK", onPress: () => navigation.goBack() },
       ])
-
       setMarca("")
       setModelo("")
       setPlaca("")
       setChassi("")
+      setMotor("")
+      setImeiIot("")
+      setRfid("")
     } catch (error) {
       console.error(error)
       Alert.alert("Erro", "Não foi possível salvar a moto na API.")
@@ -79,7 +84,6 @@ const AddBikeScreen = () => {
           <Text style={[styles.title, { color: textColor }]}>
             Cadastro de Moto
           </Text>
-
           <TextInput
             style={[styles.input, { backgroundColor: inputBg, color: inputText }]}
             placeholder="Marca"
@@ -108,6 +112,27 @@ const AddBikeScreen = () => {
             value={chassi}
             onChangeText={setChassi}
           />
+          <TextInput
+            style={[styles.input, { backgroundColor: inputBg, color: inputText }]}
+            placeholder="Motor"
+            placeholderTextColor="#aaa"
+            value={motor}
+            onChangeText={setMotor}
+          />
+          <TextInput
+            style={[styles.input, { backgroundColor: inputBg, color: inputText }]}
+            placeholder="IMEI IoT"
+            placeholderTextColor="#aaa"
+            value={imeiIot}
+            onChangeText={setImeiIot}
+          />
+          <TextInput
+            style={[styles.input, { backgroundColor: inputBg, color: inputText }]}
+            placeholder="RFID"
+            placeholderTextColor="#aaa"
+            value={rfid}
+            onChangeText={setRfid}
+          />
 
           <TouchableOpacity
             style={[styles.button, { backgroundColor: buttonBg }]}
@@ -124,19 +149,9 @@ const AddBikeScreen = () => {
 }
 
 const styles = StyleSheet.create({
-  background: {
-    flex: 1,
-  },
-  overlay: {
-    flex: 1,
-    paddingHorizontal: 20,
-    paddingTop: 20,
-  },
-  container: {
-    flexGrow: 1,
-    alignItems: "center",
-    paddingBottom: 40,
-  },
+  background: { flex: 1 },
+  overlay: { flex: 1, paddingHorizontal: 20, paddingTop: 20 },
+  container: { flexGrow: 1, alignItems: "center", paddingBottom: 40 },
   title: {
     fontSize: 26,
     fontWeight: "bold",
@@ -165,10 +180,7 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 3,
   },
-  buttonText: {
-    fontWeight: "bold",
-    fontSize: 18,
-  },
+  buttonText: { fontWeight: "bold", fontSize: 18 },
 })
 
 export default AddBikeScreen

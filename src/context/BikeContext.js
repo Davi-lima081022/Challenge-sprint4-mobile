@@ -15,8 +15,22 @@ export function BikeProvider({ children }) {
           setBikes(JSON.parse(bikesSalvas));
         } else {
           setBikes([
-            { placa: 'ABC1234', status: 'Disponível', servicos: ['Manutenção (pontual)'] },
-            { placa: 'XYZ5678', status: 'Em Manutenção', servicos: ['Revisão'] },
+            {
+              id: 1,
+              placa: 'ABC1234',
+              marca: 'Honda',
+              modelo: 'CG 160',
+              status: 'Disponível',
+              servicos: ['Manutenção (pontual)'],
+            },
+            {
+              id: 2,
+              placa: 'XYZ5678',
+              marca: 'Yamaha',
+              modelo: 'Factor 150',
+              status: 'Em Manutenção',
+              servicos: ['Revisão'],
+            },
           ]);
         }
       } catch (error) {
@@ -37,10 +51,11 @@ export function BikeProvider({ children }) {
     salvarBikes();
   }, [bikes]);
 
-  const updateBike = (placa, dadosAtualizados) => {
+  // 🔹 Atualizar moto pelo ID
+  const updateBike = (id, dadosAtualizados) => {
     setBikes((prevBikes) =>
       prevBikes.map((bike) =>
-        bike.placa === placa ? { ...bike, ...dadosAtualizados } : bike
+        bike.id === id ? { ...bike, ...dadosAtualizados } : bike
       )
     );
   };
@@ -54,7 +69,7 @@ export function BikeProvider({ children }) {
     setBikes((prevBikes) => [...prevBikes, novaBike]);
   };
 
-  const removeBike = (placa) => {
+  const removeBike = (id) => {
     Alert.alert(
       'Excluir Moto',
       'Tem certeza que deseja excluir esta moto?',
@@ -64,7 +79,7 @@ export function BikeProvider({ children }) {
           text: 'Excluir',
           style: 'destructive',
           onPress: () => {
-            setBikes((prevBikes) => prevBikes.filter((bike) => bike.placa !== placa));
+            setBikes((prevBikes) => prevBikes.filter((bike) => bike.id !== id));
           },
         },
       ]
